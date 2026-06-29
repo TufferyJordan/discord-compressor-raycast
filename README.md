@@ -42,17 +42,31 @@ This is Windows-only for now (uses `winget` and Windows-style paths).
 
 1. Clone this repo.
 2. `npm install`
-3. `npx ray develop` — this loads the extension into your local Raycast and
-   hot-reloads on save.
-4. Open Raycast and search for **"Compress for Discord"**.
+3. `npx ray develop` — this builds the extension and loads it into your local
+   Raycast install, with hot-reload on save while it's running.
+4. Open Raycast and search for **"Compress for Discord"** to confirm it shows
+   up and runs.
+5. Once confirmed, stop the dev server (`Ctrl+C` in the terminal, or kill the
+   process). **The extension stays installed and searchable in Raycast** —
+   you don't need to keep the dev server running, and there's no separate
+   "Import Extension" or build-and-install step.
 
-To install it permanently (not tied to a dev session):
+To make changes later: edit the code, run `npx ray develop` again to reload
+it, then stop it once you're done — same loop.
 
-```
-npx ray build
-```
+## Publishing to the Raycast Store (optional)
 
-Then use Raycast's "Import Extension" / install flow on the built output.
+This repo is set up for personal/local use as-is. If you ever want it listed
+in the public Raycast Store instead of just installed locally:
+
+1. Set `"author"` in `package.json` to your actual Raycast username (it's
+   currently a placeholder).
+2. Add a `CHANGELOG.md` with an initial entry.
+3. Run `npx ray publish` — this builds, validates, and opens a PR against
+   Raycast's official `raycast/extensions` repo for review.
+
+This is a separate, optional track from local installation above — the store
+submission doesn't affect the local copy already running in your Raycast.
 
 ## How it works
 
